@@ -31,11 +31,6 @@ main#main-content .app-tabs > li > a[aria-expanded="true"] {
   box-shadow: inset 0 3px 0 #00629b;
 }
 
-main#main-content .app-tabs > li > a:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: -3px;
-}
-
 main#main-content .app-tab-panels {
   padding: 16px 4px 0;
 }
@@ -55,8 +50,6 @@ main#main-content .app-sidemenu a.list-group-item:focus {
 }
 
 main#main-content .app-sidemenu a.list-group-item:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: -3px;
   z-index: 3;
 }
 
@@ -135,8 +128,6 @@ main#main-content .app-pagination > li > a[aria-current="page"]:hover {
 }
 
 main#main-content .app-pagination > li > a:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: -3px;
   z-index: 3;
 }
 
@@ -155,9 +146,10 @@ main#main-content .app-segmented label.btn:has(input:checked) {
   color: #fff;
 }
 
+/* The radio is visually hidden, so its label draws the browser's ring. */
 main#main-content .app-segmented label.btn:has(input:focus-visible) {
-  outline: 3px solid #ffcd00;
-  outline-offset: 2px;
+  outline: 2px auto Highlight;
+  outline: 2px auto -webkit-focus-ring-color;
   z-index: 3;
 }
 
@@ -195,8 +187,6 @@ main#main-content .app-tool:focus {
 }
 
 main#main-content .app-tool:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: 1px;
   z-index: 3;
 }
 
@@ -257,10 +247,6 @@ main#main-content .app-modal .app-modal-close {
   min-height: 44px;
   margin: -12px -12px 0 0;
   font-size: 28px;
-}
-
-main#main-content .app-modal .app-modal-close:focus {
-  outline: 3px solid #ffcd00;
 }
 
 /* ---- App shell composite -------------------------------------------- */

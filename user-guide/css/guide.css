@@ -171,11 +171,6 @@ main#main-content .guide-copy:hover {
   color: #00629b;
 }
 
-main#main-content .guide-copy:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: 2px;
-}
-
 main#main-content .guide-copy.is-copied,
 main#main-content .guide-copy.is-copied:hover {
   background: #00629b;
@@ -381,12 +376,15 @@ main#main-content .guide-recipe-stack li::before {
   font-size: 13px;
 }
 
-/* ---- Visible focus for canvas links ------------------------------------- */
+/* ---- Keyboard focus: the browser's own ring ------------------------------ */
 
-main#main-content .guide-section a:focus,
-main#main-content .guide-specimen a:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: 2px;
+/* The Decorator stylesheet sets `:focus { outline: 5px auto ... !important }`
+   on every element, which draws a thick ring on mouse clicks as well as on
+   keyboard focus. Inside the canvas, hand the outline back to the browser:
+   its standard ring, shown only when it would show on an unstyled page. */
+main#main-content :focus {
+  outline: revert !important;
+  outline-offset: revert !important;
 }
 
 /* Tiles, news and CTA images in previews keep their module sizing; this only
@@ -552,8 +550,6 @@ main#main-content .guide-index-list a:hover {
 }
 
 main#main-content .guide-index-list a:focus {
-  outline: 3px solid #ffcd00;
-  outline-offset: -3px;
   background: rgba(0, 98, 155, 0.06);
 }
 

@@ -566,9 +566,15 @@ main#main-content .kb .guide-copy:hover {
   color: var(--kb-blue);
 }
 
-main#main-content .kb .guide-copy:focus {
-  outline: 3px solid var(--kb-gold);
-  outline-offset: 2px;
+/* ---- Keyboard focus: the browser's own ring ------------------------------ */
+
+/* The Decorator stylesheet sets `:focus { outline: 5px auto ... !important }`
+   on every element, which draws a thick ring on mouse clicks as well as on
+   keyboard focus. Inside the canvas, hand the outline back to the browser:
+   its standard ring, shown only when it would show on an unstyled page. */
+main#main-content :focus {
+  outline: revert !important;
+  outline-offset: revert !important;
 }
 
 main#main-content .kb .guide-copy.is-copied,
